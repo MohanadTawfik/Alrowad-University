@@ -4,8 +4,10 @@ const themeCheckBox = document.getElementById("theme-toggler");
 const getCurrentTheme = () => (themeCheckBox.checked ? "dark" : "light");
 
 document.addEventListener("DOMContentLoaded", () => {
-  themeCheckBox.checked =
-    localStorage.getItem("selected_theme") === "dark" ? true : false;
+  const savedTheme = localStorage.getItem("selected_theme");
+
+  // Dark Mode is the default theme for first-time visitors
+  themeCheckBox.checked = savedTheme !== "light";
 });
 
 themeCheckBox.onchange = () => {
